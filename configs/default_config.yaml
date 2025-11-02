@@ -1,0 +1,49 @@
+# Default Configuration for Virtual Cell Model Training
+
+# Task Configuration
+task_type: classification  # 'classification' or 'regression'
+random_seed: 42
+
+# Data Configuration
+normalize: true
+test_size: 0.2
+val_size: 0.1
+batch_size: 32
+num_workers: 0
+
+# Model Architecture
+hidden_sizes: [128, 64, 32]
+dropout_rate: 0.3
+use_batch_norm: true
+activation: relu  # 'relu', 'tanh', 'gelu', 'leaky_relu'
+
+# Training Configuration
+optimizer: adam  # 'adam', 'adamw', 'sgd'
+learning_rate: 0.001
+weight_decay: 0.0
+scheduler: null  # 'step', 'cosine', 'plateau', or null
+
+# Scheduler Parameters (if scheduler is not null)
+scheduler_step_size: 10
+scheduler_gamma: 0.1
+scheduler_t_max: 100
+scheduler_eta_min: 0
+scheduler_factor: 0.5
+scheduler_patience: 5
+
+# Loss Function
+loss: cross_entropy  # 'cross_entropy', 'focal', 'label_smoothing', 'mse', 'mae', 'huber'
+
+# Training Parameters
+num_epochs: 50
+early_stopping_patience: 10
+monitor_metric: loss  # Metric to monitor for early stopping and best model selection
+max_grad_norm: 1.0  # Gradient clipping (null to disable)
+gradient_accumulation_steps: 1  # Number of batches to accumulate gradients before updating (useful for large effective batch sizes)
+
+# Output
+output_dir: experiments
+
+# Synthetic Data Generation (if using synthetic data)
+noise_level: 0.1
+
